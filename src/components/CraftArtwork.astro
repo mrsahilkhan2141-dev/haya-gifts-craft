@@ -1,0 +1,99 @@
+---
+import type { AccentTone, IllustrationType } from "../data/catalog";
+
+interface Props {
+  type: IllustrationType;
+  tone?: AccentTone;
+  label?: string;
+  showPlaceholderBadge?: boolean;
+  class?: string;
+}
+
+const {
+  type,
+  tone = "blush",
+  label = "Sample Visual",
+  showPlaceholderBadge = true,
+  class: className = "",
+} = Astro.props;
+
+const toneBg: Record<AccentTone, string> = {
+  blush: "bg-blush-soft",
+  mint: "bg-mint-soft",
+  lavender: "bg-lavender-soft",
+  linen: "bg-linen/75",
+};
+
+const imageMap: Record<IllustrationType, { src: string; alt: string; position?: string }> = {
+  bouquet: {
+    src: "/images/hero-bouquet.jpg",
+    alt: "Minimal handmade pastel pink and cream pipe-cleaner flower bouquet wrapped in kraft paper with a blush ribbon",
+    position: "object-center",
+  },
+  "tulip-pen-holder": {
+    src: "/images/tulip-desk.jpg",
+    alt: "Minimal handmade pastel lavender and sage-mint pipe-cleaner tulip pen holder on a light oak desk",
+    position: "object-center",
+  },
+  keychain: {
+    src: "/images/gift-flatlay.jpg",
+    alt: "Minimal flat-lay of handmade pastel craft gifts including keychain, bookmark, and ribbon greeting card",
+    position: "object-right",
+  },
+  "love-card": {
+    src: "/images/gift-flatlay.jpg",
+    alt: "Minimal flat-lay of handmade pastel greeting card with ribbon, origami bookmark, and keychain",
+    position: "object-center",
+  },
+  bookmark: {
+    src: "/images/gift-flatlay.jpg",
+    alt: "Minimal flat-lay featuring a delicate mint origami butterfly bookmark on warm cream paper",
+    position: "object-left",
+  },
+  "calligraphy-hoop": {
+    src: "/images/floral-hoop.jpg",
+    alt: "Minimal circular decorative wall hoop adorned with pastel pink, cream, and sage handmade flowers",
+    position: "object-center",
+  },
+  "mini-pot": {
+    src: "/images/hero-bouquet.jpg",
+    alt: "Minimal pastel handmade flower arrangement in soft morning window light",
+    position: "object-center",
+  },
+};
+
+const media = imageMap[type];
+---
+
+<div
+  class:list={[
+    "relative overflow-hidden rounded-2xl border border-border/70",
+    toneBg[tone],
+    className,
+  ]}
+>
+  <img
+    src={media.src}
+    alt={media.alt}
+    loading="lazy"
+    decoding="async"
+    class:list={[
+      "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+      media.position ?? "object-center",
+    ]}
+  />
+
+  <!-- Subtle warm editorial vignette -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/10 via-transparent to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  {
+    showPlaceholderBadge && (
+      <span class="absolute bottom-2.5 right-2.5 rounded-full border border-border/60 bg-cream-soft/85 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-ink-muted backdrop-blur-xs">
+        {label}
+      </span>
+    )
+  }
+</div>

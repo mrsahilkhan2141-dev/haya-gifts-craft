@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { CATEGORIES, PRODUCTS } from "../data/catalog";
+---
+
+<BaseLayout
+  title="Shop Handmade Gifts — Haya Gifts Craft"
+  description="Browse handmade pipe-cleaner bouquets, keychains, interactive cards, bookmarks, desk décor, and gifts under ₹350 from Haya Gifts Craft."
+  currentPath="/shop"
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-deep">
+        Catalogue
+      </p>
+      <h1 class="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
+        Handmade gifts, <span class="italic font-medium text-rose-deep">crafted to order</span>
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+        Select any piece to customize colors, add a personal note, and send your order directly via
+        WhatsApp or Instagram DM. Prices shown are placeholders until exact rates are configured.
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div
+      id="category-filters"
+      role="tablist"
+      aria-label="Filter gifts by category"
+      class="mt-8 flex flex-wrap gap-2"
+    >
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-pill rounded-full border border-rose bg-rose px-4 py-2 text-xs font-semibold text-cream-soft transition-all active:scale-[0.97]"
+      >
+        All Gifts ({PRODUCTS.length})
+      </button>
+      {
+        CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-filter={cat.slug}
+            class="filter-pill rounded-full border border-border bg-cream-soft px-4 py-2 text-xs font-semibold text-ink-muted transition-all hover:border-rose/50 hover:text-ink active:scale-[0.97]"
+          >
+            {cat.name}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        PRODUCTS.map((product) => (
+          <div
+            class="product-item"
+            data-category={product.categorySlug}
+            data-under350={String(product.under350)}
+          >
+            <ProductCard product={product} />
+          </div>
+        ))
+      }
+    </div>
+
+    <p id="empty-state" class="mt-12 hidden rounded-3xl border border-border bg-cream-soft p-8 text-center text-sm text-ink-muted">
+      No items matched this category yet. Try viewing all gifts or submit a
+      <a href="/custom-orders" class="font-semibold text-rose-deep underline">custom gift request</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
+  const items = document.querySelectorAll<HTMLElement>(".product-item");
+  const emptyState = document.getElementById("empty-state");
+
+  function applyFilter(slug: string) {
+    let visibleCount = 0;
+
+    items.forEach((item) => {
+      const cat = item.dataset.category;
+      const under350 = item.dataset.under350 === "true";
+      const matches =
+        slug === "all" ||
+        (slug === "under-350" ? under350 : cat === slug);
+
+      item.classList.toggle("hidden", !matches);
+      if (matches) visibleCount++;
+    });
+
+    emptyState?.classList.toggle("hidden", visibleCount > 0);
+
+    buttons.forEach((btn) => {
+      const active = btn.dataset.filter === slug;
+      btn.classList.toggle("bg-rose", active);
+      btn.classList.toggle("border-rose", active);
+      btn.classList.toggle("text-cream-soft", active);
+      btn.classList.toggle("bg-cream-soft", !active);
+      btn.classList.toggle("border-border", !active);
+      btn.classList.toggle("text-ink-muted", !active);
+    });
+  }
+
+  const initialCategory = new URLSearchParams(window.location.search).get("category") || "all";
+  applyFilter(initialCategory);
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = btn.dataset.filter || "all";
+      const url = new URL(window.location.href);
+      if (slug === "all") {
+        url.searchParams.delete("category");
+      } else {
+        url.searchParams.set("category", slug);
+      }
+      window.history.replaceState({}, "", url);
+      applyFilter(slug);
+    });
+  });
+</script>

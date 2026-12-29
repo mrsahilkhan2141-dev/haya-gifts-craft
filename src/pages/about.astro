@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CraftArtwork from "../components/CraftArtwork.astro";
+import { BRAND } from "../data/brand";
+---
+
+<BaseLayout
+  title={`About & Contact — ${BRAND.name}`}
+  description="Learn about Haya Gifts Craft in Silchar, Assam and reach out on Instagram or WhatsApp for handmade gifts."
+  currentPath="/about"
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-rose-deep">
+          Our Studio
+        </p>
+        <h1 class="mt-2 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+          Handmade in <span class="italic font-medium text-rose-deep">Silchar, Assam</span>
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+          {BRAND.name} ({BRAND.instagramHandle}) is an independent handmade gifting studio dedicated
+          to crafting soft, personal keepsakes — pipe-cleaner bouquets, custom keychains, interactive
+          cards, origami bookmarks, and heartfelt home décor.
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Every order is crafted by hand to match your chosen colors, occasion, and budget — with
+          thoughtful gift options starting under ₹350.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6">
+        <CraftArtwork
+          type="mini-pot"
+          tone="mint"
+          label="Placeholder · Studio Portrait or Reel Frame"
+          class="h-72 sm:h-80"
+        />
+      </div>
+    </div>
+
+    <!-- Contact Cards -->
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <div class="rounded-3xl border border-border bg-cream-soft p-6">
+        <span class="inline-block rounded-full bg-blush px-3 py-1 text-xs font-semibold text-rose-deep">
+          Instagram
+        </span>
+        <h2 class="mt-4 font-display text-2xl font-semibold text-ink">{BRAND.instagramHandle}</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          Browse our latest reels, story highlights, and message us directly for custom designs.
+        </p>
+        <a
+          href={BRAND.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-rose-deep underline-offset-4 hover:underline"
+        >
+          Visit Instagram Profile →
+        </a>
+      </div>
+
+      <div class="rounded-3xl border border-border bg-cream-soft p-6">
+        <span class="inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-mint-deep">
+          WhatsApp
+        </span>
+        <h2 class="mt-4 font-display text-2xl font-semibold text-ink">Direct Ordering</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          {BRAND.whatsappDisplay}
+        </p>
+        <p class="mt-2 text-xs text-ink-subtle">
+          Update `whatsappNumber` in `src/data/brand.ts` to activate one-tap WhatsApp chat.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-border bg-cream-soft p-6">
+        <span class="inline-block rounded-full bg-lavender px-3 py-1 text-xs font-semibold text-lavender-deep">
+          Location &amp; Dispatch
+        </span>
+        <h2 class="mt-4 font-display text-2xl font-semibold text-ink">{BRAND.location}</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          {BRAND.dispatchNotePlaceholder}
+        </p>
+        <p class="mt-2 text-xs text-ink-subtle">
+          Email: {BRAND.emailPlaceholder}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
